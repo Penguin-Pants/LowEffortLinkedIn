@@ -3,7 +3,7 @@
     ".agents/conventions.md": "ef9d4694ae54416bfe47cbb9d4f0065cfa7b87bb",
     ".agents/ownership.json": "36c60ace2720f9bbaa135f9abdba52e36ee341f1",
     ".agents/project-tiers.md": "c0aabdd58bea88059dff54b789a3e0f96b8a6e19",
-    ".agents/shared/instructions.md": "1e56dc5836db7b021021abbc4a98b6668616bd54",
+    ".agents/shared/instructions.md": "59559d09add4425f504f2d5038ba8dde88311e0a",
     ".agents/shared/skill-evaluations.json": "4a332fb9271389fb87b8e2e2b07f8616ce569092",
     ".agents/skills/README.md": "1d77866671d92d45c4b0ada47e61b25116ed081a",
     ".agents/skills/analyzing-incidents/SKILL.md": "72649355a46c06824ce1ece1a6ea284a539ee652",
@@ -58,6 +58,6 @@
     "scripts/validate-skills.py": "01fb10f134e7524590c4ff1e6b1860b0293970bc"
   },
   "repository_id": 1287203613,
-  "revision": "911ae0f2e1fe137c61b3b2439839ade10840d46a",
+  "revision": "ed11bbe35e95163ffe69526837a73a5fb2e7f2b0",
   "schema": 1
 }

@@ -49,6 +49,7 @@ Severity: Critical = severe security exposure, irreversible data loss or fundame
 - Commit one logical change at a time using imperative conventional commits or the approved phase ID.
 - Create a PR for implementation work. Include scope, evidence, tests, risks and UI screenshots when relevant.
 - Merge only when authorized and required checks pass. Never bypass checks, force push, reset destructive state or delete branches containing unmerged work without explicit approval.
+- PR follow-up: when merge is authorized and the default branch requires status checks, run `gh pr merge --auto --squash` after opening the PR; GitHub merges when checks pass. Subscribe to PR activity for review comments. Resolve each review thread after you fix or reject it; unresolved threads block auto-merge. Schedule a backup check-in only when subscription is unavailable: at most one per PR, none after a usage-limit error.
 - Do not publish releases, deploy to production or run production migrations without explicit authorization.
 
 ## Security and dependencies
