@@ -13,22 +13,26 @@ Resolve the requested scope from the user request and repository context; ask on
 
 Default to `next` when scope is not supplied.
 
+Before the first phase, run the plan's setup or environment preflight. Record each tool gap before you edit.
+
 For each phase in scope:
 
 1. Read the phase requirements, dependencies and acceptance criteria before editing.
-2. Inspect the affected implementation and tests.
+2. Inspect the affected implementation and tests. If the plan gives a read budget, read only the files and line ranges it names. Trust its verified evidence. If a cited line no longer matches the source, check only that citation again and report the drift.
 3. Implement only the work required for that phase.
-4. Run relevant tests and verify phase acceptance criteria.
+4. Run relevant tests and verify phase acceptance criteria. Use the exact literals the plan gives (codes, messages, decision rows, commit messages). Do not invent new ones.
 5. Run implementation `TWO-PASS REVIEW`; fix authorized findings and rerun validation.
 6. Update planning documents with evidence, remaining work, blockers and phase status. Review the final diff and validate any subsequent changes.
 7. Commit, push and create or update a PR only when authorized and validation passes. Use the approved work branch; merge only when separately authorized. Do not claim completion if required checks fail or remain unverified.
 
-If a prerequisite, contradiction or missing product decision blocks a phase, stop that part and report the blocker instead of inventing a solution.
+If a prerequisite, contradiction or missing product decision blocks a phase, stop that part and report the blocker instead of inventing a solution. Stop at each stop-and-ask condition the plan names.
+
+If the plan declares that a check will fail in this environment, run it, report the failure with the plan's reason and do not work around it.
 
 For `scope = next`, stop after the next incomplete phase is completed or blocked.
 
 For `scope = all`, re-read the build plan after each completed phase and continue until every planned phase is complete or a genuine blocker prevents further valid work. Do not invent new phases or pull follow-up ideas into implementation unless the existing plan requires them.
 
-When all phases are complete, verify the overall implementation against the full plan, run the broadest practical project-level validation and reconcile final planning status with the implementation.
+When all phases are complete, run the plan's done-when checks exactly as written, verify the overall implementation against the full plan, run the broadest practical project-level validation and reconcile final planning status with the implementation.
 
 Report phases completed, blockers, proposed follow-up work, validation results, planning status and branch or push status.
