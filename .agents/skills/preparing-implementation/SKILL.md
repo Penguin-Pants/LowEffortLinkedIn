@@ -25,4 +25,6 @@ Ask only when a product decision cannot be resolved from repository evidence. Ma
 
 Run `TWO-PASS REVIEW` on the final planning artifacts.
 
+If another session will implement the result, hand off with `../writing-build-plans/SKILL.md`.
+
 Stop when no material contradiction remains, every planned task is testable and no unresolved product decision blocks implementation. Otherwise report the blocker.

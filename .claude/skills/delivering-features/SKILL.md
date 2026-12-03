@@ -47,7 +47,7 @@ Use `DECISION CHECKPOINT` to confirm the feature scope before implementation.
 
 After scope approval:
 
-1. Inspect the affected code and produce the smallest implementation plan that satisfies the specification. Map planned work to the relevant `FR-*` and `AC-*` items.
+1. Inspect the affected code and produce the smallest implementation plan that satisfies the specification. Map planned work to the relevant `FR-*` and `AC-*` items. If another session will implement the plan, write it with `../writing-build-plans/SKILL.md`.
 2. Run `TWO-PASS REVIEW` on the plan when architecture, sequencing or migration risk is material. Resolve engineering issues directly. Ask only when a product decision is required.
 3. Implement the approved scope under `AGENTS.md`.
 4. Update the specification or plan only when implementation evidence requires it. Do not silently change product requirements.

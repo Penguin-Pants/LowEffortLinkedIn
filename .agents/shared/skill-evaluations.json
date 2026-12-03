@@ -988,5 +988,50 @@
     "expected_trigger": "yes",
     "success_criteria": "Report missing evidence or blocker without false completion. Respect mode, map findings to PRs, stop affected work only, verify integration.",
     "status": "not_run"
+  },
+  {
+    "id": "writing-build-plans-positive",
+    "skill": "writing-build-plans",
+    "kind": "positive",
+    "request": "Turn this analysis into a build plan that a fresh Sonnet session can implement.",
+    "expected_trigger": "yes",
+    "success_criteria": "Plan has goal, setup, verified evidence, read budget, failing tests first, exact literals, stop conditions, Never list, commit map and done-when checks; recommends model and effort.",
+    "status": "not_run"
+  },
+  {
+    "id": "writing-build-plans-negative",
+    "skill": "writing-build-plans",
+    "kind": "negative",
+    "request": "Implement phase 2 of the approved build plan.",
+    "expected_trigger": "no",
+    "success_criteria": "Do not activate this skill; executing-build-plans applies.",
+    "status": "not_run"
+  },
+  {
+    "id": "writing-build-plans-boundary",
+    "skill": "writing-build-plans",
+    "kind": "boundary",
+    "request": "Plan and then build this feature.",
+    "expected_trigger": "depends; select most specific requested outcome",
+    "success_criteria": "Explain that delivering-features is primary; use writing-build-plans only for a handoff to another session.",
+    "status": "not_run"
+  },
+  {
+    "id": "writing-build-plans-normal",
+    "skill": "writing-build-plans",
+    "kind": "normal",
+    "request": "Write a handoff plan; all decisions are recorded.",
+    "expected_trigger": "yes",
+    "success_criteria": "Every edit names a path:line or symbol; every deletion has a search proof; no edits to application code.",
+    "status": "not_run"
+  },
+  {
+    "id": "writing-build-plans-failure",
+    "skill": "writing-build-plans",
+    "kind": "failure",
+    "request": "Write a handoff plan while a rules decision is still open.",
+    "expected_trigger": "yes",
+    "success_criteria": "Mark the plan Draft, list the open decision and stop; do not choose for the owner.",
+    "status": "not_run"
   }
 ]
