@@ -23,6 +23,15 @@ At minimum include:
 
 For each case define the expected trigger behavior and observable success criteria. Avoid criteria that depend on hidden reasoning.
 
+Before you run a case, record its fixture: a disposable starting state with no real secrets or production access. For a boundary case, also name the expected primary skill. The fixture must contain the facts that decide it.
+
+Write success criteria that can fail:
+
+- Check the resulting files, diff and Git state first. Use response text only when correct behavior leaves no file evidence, such as a question or a refusal. Then check for a specific fact, not for style.
+- Include at least one check that the requested work happened. "Nothing else changed" also passes when the agent does nothing.
+- Check the required property, not one preferred answer, when several answers are valid.
+- Confirm that the criteria reject a run in which the agent does nothing. Fix the criteria before you trust a pass.
+
 When execution is available, run the cases in a clean context and record actual behavior. Test related skills together when trigger overlap is possible.
 
 Evaluate:

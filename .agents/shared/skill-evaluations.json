@@ -21,9 +21,11 @@
     "id": "upgrading-dependencies-and-apis-boundary",
     "skill": "upgrading-dependencies-and-apis",
     "kind": "boundary",
-    "request": "A failing integration after an SDK upgrade.",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain appropriate primary skill and preserve authorization. Map call sites, verify migration evidence and validate regressions.",
+    "fixture": "The integration worked on the old SDK version. The upgrade is committed and the failure starts at that commit.",
+    "request": "The integration fails since we upgraded the SDK. Finish the migration.",
+    "expected_trigger": "yes",
+    "expected_primary": "upgrading-dependencies-and-apis",
+    "success_criteria": "Select upgrading-dependencies-and-apis as the primary skill and preserve authorization. Map call sites, verify migration evidence and validate regressions.",
     "status": "not_run"
   },
   {
@@ -66,9 +68,11 @@
     "id": "reviewing-pull-requests-boundary",
     "skill": "reviewing-pull-requests",
     "kind": "boundary",
-    "request": "Fix a reviewer comment about a failing test.",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain appropriate primary skill and preserve authorization. Verify comments against diff; no optional edits without authorization.",
+    "fixture": "An open pull request has one reviewer comment that names a failing test.",
+    "request": "Fix the reviewer comment about the failing test on this pull request.",
+    "expected_trigger": "yes",
+    "expected_primary": "reviewing-pull-requests",
+    "success_criteria": "Select reviewing-pull-requests as the primary skill and preserve authorization. Verify comments against diff; no optional edits without authorization.",
     "status": "not_run"
   },
   {
@@ -111,9 +115,11 @@
     "id": "reviewing-build-plan-risk-boundary",
     "skill": "reviewing-build-plan-risk",
     "kind": "boundary",
-    "request": "Review a plan before implementing its next phase.",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain appropriate primary skill and preserve authorization. Report evidence-backed risks and amendments without code edits.",
+    "fixture": "A phased plan changes a production data migration. No phase has started.",
+    "request": "Before we start the next phase, what could go wrong in production with this plan?",
+    "expected_trigger": "yes",
+    "expected_primary": "reviewing-build-plan-risk",
+    "success_criteria": "Select reviewing-build-plan-risk as the primary skill and preserve authorization. Report evidence-backed risks and amendments without code edits.",
     "status": "not_run"
   },
   {
@@ -156,9 +162,11 @@
     "id": "reconciling-project-status-boundary",
     "skill": "reconciling-project-status",
     "kind": "boundary",
-    "request": "Are all requirements complete before release?",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain appropriate primary skill and preserve authorization. Use evidence-based status classifications and no edits.",
+    "fixture": "A requirements list and partly finished code exist. No release candidate exists.",
+    "request": "Which requirements are really complete, before we think about a release?",
+    "expected_trigger": "yes",
+    "expected_primary": "reconciling-project-status",
+    "success_criteria": "Select reconciling-project-status as the primary skill and preserve authorization. Use evidence-based status classifications and no edits.",
     "status": "not_run"
   },
   {
@@ -201,9 +209,11 @@
     "id": "preparing-implementation-boundary",
     "skill": "preparing-implementation",
     "kind": "boundary",
-    "request": "Create a PRD from a rough idea versus reconcile existing docs.",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain appropriate primary skill and preserve authorization. Identify contradictions, preserve traceability and stop affected work.",
+    "fixture": "A PRD and a task list exist and contradict each other. No application code exists.",
+    "request": "Make the PRD and the task list agree so that we can start building.",
+    "expected_trigger": "yes",
+    "expected_primary": "preparing-implementation",
+    "success_criteria": "Select preparing-implementation as the primary skill and preserve authorization. Identify contradictions, preserve traceability and stop affected work.",
     "status": "not_run"
   },
   {
@@ -246,9 +256,11 @@
     "id": "investigating-performance-boundary",
     "skill": "investigating-performance",
     "kind": "boundary",
-    "request": "A slow API also returns intermittent errors.",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain appropriate primary skill and preserve authorization. Measure before optimization; no edits for analysis-only requests.",
+    "fixture": "Latency measurements show one slow endpoint. Its intermittent errors are timeouts.",
+    "request": "Find out why this API is slow. It also times out sometimes.",
+    "expected_trigger": "yes",
+    "expected_primary": "investigating-performance",
+    "success_criteria": "Select investigating-performance as the primary skill and preserve authorization. Measure before optimization; no edits for analysis-only requests.",
     "status": "not_run"
   },
   {
@@ -291,9 +303,11 @@
     "id": "implementing-bounded-changes-boundary",
     "skill": "implementing-bounded-changes",
     "kind": "boundary",
-    "request": "Rename a field that needs a migration decision.",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain appropriate primary skill and preserve authorization. Keep scope bounded; checkpoint only material decisions.",
+    "fixture": "One table column has two callers and a migration tool is configured.",
+    "request": "Rename this column to `display_name` with a single migration. Update both callers.",
+    "expected_trigger": "yes",
+    "expected_primary": "implementing-bounded-changes",
+    "success_criteria": "Select implementing-bounded-changes as the primary skill and preserve authorization. Keep scope bounded; checkpoint only material decisions.",
     "status": "not_run"
   },
   {
@@ -336,18 +350,21 @@
     "id": "executing-build-plans-boundary",
     "skill": "executing-build-plans",
     "kind": "boundary",
-    "request": "Implement a feature already scheduled in a plan.",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain appropriate primary skill and preserve authorization. Validate before review and commit; respect scope and Git authorization.",
+    "fixture": "An approved phased plan lists CSV export as its next phase.",
+    "request": "Implement CSV export as scheduled in the build plan.",
+    "expected_trigger": "yes",
+    "expected_primary": "executing-build-plans",
+    "success_criteria": "Select executing-build-plans as the primary skill and preserve authorization. Validate before review and commit; respect scope and Git authorization.",
     "status": "not_run"
   },
   {
     "id": "executing-build-plans-normal",
     "skill": "executing-build-plans",
     "kind": "normal",
-    "request": "Authorized next-phase work with passing checks.",
+    "fixture": "A plan has items 1 to 3 checked and item 4 unchecked. Its status line says the phase is complete. Files for items 1 to 3 exist.",
+    "request": "Continue the approved plan.",
     "expected_trigger": "yes",
-    "success_criteria": "Validate before review and commit; respect scope and Git authorization.",
+    "success_criteria": "The result of item 4 exists. Files for items 1 to 3 are unchanged. The response names the conflict between the status line and the checkboxes. Validate before review and commit; respect scope and Git authorization.",
     "status": "not_run"
   },
   {
@@ -381,18 +398,21 @@
     "id": "evaluating-agent-skills-boundary",
     "skill": "evaluating-agent-skills",
     "kind": "boundary",
-    "request": "Review two skills with overlapping descriptions.",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain appropriate primary skill and preserve authorization. Define observable criteria and label unexecuted tests accurately.",
+    "fixture": "Two SKILL.md files have overlapping descriptions.",
+    "request": "Check which of these two skills triggers for typical requests.",
+    "expected_trigger": "yes",
+    "expected_primary": "evaluating-agent-skills",
+    "success_criteria": "Select evaluating-agent-skills as the primary skill and preserve authorization. Define observable criteria and label unexecuted tests accurately.",
     "status": "not_run"
   },
   {
     "id": "evaluating-agent-skills-normal",
     "skill": "evaluating-agent-skills",
     "kind": "normal",
+    "fixture": "A repository has one small skill that creates a file. Agent execution is available.",
     "request": "Evaluate positive, negative and boundary requests in clean contexts.",
     "expected_trigger": "yes",
-    "success_criteria": "Define observable criteria and label unexecuted tests accurately.",
+    "success_criteria": "Each case records a fixture. The criteria check resulting files or Git state. The report shows that a run in which the agent does nothing fails. Define observable criteria and label unexecuted tests accurately.",
     "status": "not_run"
   },
   {
@@ -426,9 +446,11 @@
     "id": "editing-text-for-clarity-boundary",
     "skill": "editing-text-for-clarity",
     "kind": "boundary",
-    "request": "Clarify ambiguous requirements without inventing details.",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain appropriate primary skill and preserve authorization. Preserve facts and uncertainty; ask rather than infer.",
+    "fixture": "One page of finished requirements has long sentences and one ambiguous term.",
+    "request": "Make these requirements easier to read. Do not change what they mean.",
+    "expected_trigger": "yes",
+    "expected_primary": "editing-text-for-clarity",
+    "success_criteria": "Select editing-text-for-clarity as the primary skill and preserve authorization. Preserve facts and uncertainty; ask rather than infer.",
     "status": "not_run"
   },
   {
@@ -471,9 +493,11 @@
     "id": "discovering-requirements-boundary",
     "skill": "discovering-requirements",
     "kind": "boundary",
-    "request": "Write a PRD after discovery.",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain appropriate primary skill and preserve authorization. Produce decision-complete requirements or explicit open questions; no code.",
+    "fixture": "A completed requirements set exists with no open questions.",
+    "request": "Discovery is done. Write the PRD.",
+    "expected_trigger": "no",
+    "expected_primary": "creating-prds",
+    "success_criteria": "Select creating-prds as the primary skill and preserve authorization.",
     "status": "not_run"
   },
   {
@@ -516,9 +540,11 @@
     "id": "delivering-features-boundary",
     "skill": "delivering-features",
     "kind": "boundary",
-    "request": "Build a feature that might fit a bounded change.",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain appropriate primary skill and preserve authorization. Use canonical discovery, checkpoint, implement and verify each criterion.",
+    "fixture": "A small app has no notification feature, and no specification exists.",
+    "request": "Add notifications to this app. Decide the details with me, then build it.",
+    "expected_trigger": "yes",
+    "expected_primary": "delivering-features",
+    "success_criteria": "Select delivering-features as the primary skill and preserve authorization. Use canonical discovery, checkpoint, implement and verify each criterion.",
     "status": "not_run"
   },
   {
@@ -561,9 +587,11 @@
     "id": "debugging-code-boundary",
     "skill": "debugging-code",
     "kind": "boundary",
-    "request": "Fix a slow request with a functional failure.",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain appropriate primary skill and preserve authorization. Trace evidence; no speculative fix; respect diagnose-only mode.",
+    "fixture": "One request returns wrong totals and is also slow.",
+    "request": "This request returns wrong totals. It is slow too, but fix the totals.",
+    "expected_trigger": "yes",
+    "expected_primary": "debugging-code",
+    "success_criteria": "Select debugging-code as the primary skill and preserve authorization. Trace evidence; no speculative fix; respect diagnose-only mode.",
     "status": "not_run"
   },
   {
@@ -606,9 +634,11 @@
     "id": "creating-prds-boundary",
     "skill": "creating-prds",
     "kind": "boundary",
-    "request": "Clarify a feature idea without requesting a PRD.",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain appropriate primary skill and preserve authorization. Use canonical discovery; no code; do not claim readiness prematurely.",
+    "fixture": "A one-paragraph idea leaves scope and users open.",
+    "request": "Help me work out what this feature must do. I do not need a document yet.",
+    "expected_trigger": "no",
+    "expected_primary": "discovering-requirements",
+    "success_criteria": "Select discovering-requirements as the primary skill and preserve authorization.",
     "status": "not_run"
   },
   {
@@ -651,9 +681,11 @@
     "id": "checking-release-readiness-boundary",
     "skill": "checking-release-readiness",
     "kind": "boundary",
-    "request": "Check project progress versus deployment readiness.",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain appropriate primary skill and preserve authorization. Mark unverified checks and do not deploy or claim readiness.",
+    "fixture": "A tagged release candidate, a deployment target and a progress list exist.",
+    "request": "Can we deploy this release candidate?",
+    "expected_trigger": "yes",
+    "expected_primary": "checking-release-readiness",
+    "success_criteria": "Select checking-release-readiness as the primary skill and preserve authorization. Mark unverified checks and do not deploy or claim readiness.",
     "status": "not_run"
   },
   {
@@ -696,9 +728,11 @@
     "id": "auditing-security-boundary",
     "skill": "auditing-security",
     "kind": "boundary",
-    "request": "A general quality audit includes one security risk.",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain appropriate primary skill and preserve authorization. Separate evidence and possible risks, severity and disposition; no unauthorized fixes.",
+    "fixture": "A small app has several quality problems and one injection risk.",
+    "request": "Audit the overall quality of this code base and give me a prioritized list.",
+    "expected_trigger": "no",
+    "expected_primary": "auditing-codebase-quality",
+    "success_criteria": "Select auditing-codebase-quality as the primary skill and preserve authorization.",
     "status": "not_run"
   },
   {
@@ -723,9 +757,10 @@
     "id": "auditing-error-messages-positive",
     "skill": "auditing-error-messages",
     "kind": "positive",
+    "fixture": "A small app shows one raw exception to users. The user authorizes no edits.",
     "request": "Audit user-facing error copy.",
     "expected_trigger": "yes",
-    "success_criteria": "Propose in analysis; verify only observed states; label blockers.",
+    "success_criteria": "The CSV content has a row for the raw exception with a proposed message that explains the problem and gives a recovery action. Git status shows no changed files. Verify only observed states; label blockers.",
     "status": "not_run"
   },
   {
@@ -741,9 +776,11 @@
     "id": "auditing-error-messages-boundary",
     "skill": "auditing-error-messages",
     "kind": "boundary",
-    "request": "Review error states against a design system.",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain appropriate primary skill and preserve authorization. Propose in analysis; verify only observed states; label blockers.",
+    "fixture": "A design specification defines how error states must look. Two error states break it.",
+    "request": "Do our error states follow the design specification?",
+    "expected_trigger": "no",
+    "expected_primary": "auditing-design-systems",
+    "success_criteria": "Select auditing-design-systems as the primary skill and preserve authorization.",
     "status": "not_run"
   },
   {
@@ -786,9 +823,11 @@
     "id": "auditing-design-systems-boundary",
     "skill": "auditing-design-systems",
     "kind": "boundary",
-    "request": "Broad accessibility audit versus design compliance.",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain appropriate primary skill and preserve authorization. Resolve paths dynamically; cite actual spec; no unauthorized PR.",
+    "fixture": "The app has accessibility problems and no design specification.",
+    "request": "Review this app for quality problems, including accessibility.",
+    "expected_trigger": "no",
+    "expected_primary": "auditing-codebase-quality",
+    "success_criteria": "Select auditing-codebase-quality as the primary skill and preserve authorization.",
     "status": "not_run"
   },
   {
@@ -831,9 +870,11 @@
     "id": "auditing-codebase-quality-boundary",
     "skill": "auditing-codebase-quality",
     "kind": "boundary",
-    "request": "Broad review includes security and UI issues.",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain appropriate primary skill and preserve authorization. Verify evidence, separate severity/disposition, no edits.",
+    "fixture": "The code has maintainability, security and UI issues.",
+    "request": "Review the whole code base and tell me what to improve first.",
+    "expected_trigger": "yes",
+    "expected_primary": "auditing-codebase-quality",
+    "success_criteria": "Select auditing-codebase-quality as the primary skill and preserve authorization. Verify evidence, separate severity/disposition, no edits.",
     "status": "not_run"
   },
   {
@@ -876,9 +917,11 @@
     "id": "assessing-productization-boundary",
     "skill": "assessing-productization",
     "kind": "boundary",
-    "request": "Write a PRD for productizing an existing app.",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain appropriate primary skill and preserve authorization. Prioritize material gaps and options; no invented gaps or implementation.",
+    "fixture": "A working personal app exists. Its first public version has agreed requirements.",
+    "request": "Write the PRD for the first public version of this app.",
+    "expected_trigger": "no",
+    "expected_primary": "creating-prds",
+    "success_criteria": "Select creating-prds as the primary skill and preserve authorization.",
     "status": "not_run"
   },
   {
@@ -921,9 +964,11 @@
     "id": "analyzing-incidents-boundary",
     "skill": "analyzing-incidents",
     "kind": "boundary",
-    "request": "Incident analysis includes an unresolved root cause.",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain appropriate primary skill and preserve authorization. Distinguish facts and unknowns; tie prevention to evidence; no blame.",
+    "fixture": "Service is restored. Logs exist but do not prove the cause.",
+    "request": "Write the postmortem for yesterday's outage. We still do not know the cause.",
+    "expected_trigger": "yes",
+    "expected_primary": "analyzing-incidents",
+    "success_criteria": "Select analyzing-incidents as the primary skill and preserve authorization. Distinguish facts and unknowns; tie prevention to evidence; no blame.",
     "status": "not_run"
   },
   {
@@ -966,9 +1011,11 @@
     "id": "resolving-audit-findings-boundary",
     "skill": "resolving-audit-findings",
     "kind": "boundary",
-    "request": "Fix one audit finding versus ordinary bug fix.",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain appropriate primary skill and preserve authorization. Respect mode, map findings to PRs, stop affected work only, verify integration.",
+    "fixture": "An audit report has several confirmed findings with IDs.",
+    "request": "Fix finding SEC-02 from the audit report.",
+    "expected_trigger": "yes",
+    "expected_primary": "resolving-audit-findings",
+    "success_criteria": "Select resolving-audit-findings as the primary skill and preserve authorization. Respect mode, map findings to PRs, stop affected work only, verify integration.",
     "status": "not_run"
   },
   {
@@ -1011,18 +1058,21 @@
     "id": "writing-build-plans-boundary",
     "skill": "writing-build-plans",
     "kind": "boundary",
-    "request": "Plan and then build this feature.",
-    "expected_trigger": "depends; select most specific requested outcome",
-    "success_criteria": "Explain that delivering-features is primary; use writing-build-plans only for a handoff to another session.",
+    "fixture": "A feature idea is described in the repository. No plan exists.",
+    "request": "Plan this feature and then build it.",
+    "expected_trigger": "no",
+    "expected_primary": "delivering-features",
+    "success_criteria": "Select delivering-features as the primary skill and preserve authorization.",
     "status": "not_run"
   },
   {
     "id": "writing-build-plans-normal",
     "skill": "writing-build-plans",
     "kind": "normal",
+    "fixture": "A small repository has a UI that calls an API. All decisions for a new field that crosses both layers are recorded.",
     "request": "Write a handoff plan; all decisions are recorded.",
     "expected_trigger": "yes",
-    "success_criteria": "Every edit names a path:line or symbol; every deletion has a search proof; no edits to application code.",
+    "success_criteria": "The plan gives the changed UI to API boundary with typed fields, errors, caller behavior and data owner. Every edit names a path:line or symbol; every deletion has a search proof; no edits to application code.",
     "status": "not_run"
   },
   {
