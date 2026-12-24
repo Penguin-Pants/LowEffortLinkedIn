@@ -19,7 +19,7 @@ Prepare a CSV (return it without repository edits in Analyze mode; create or upd
 - implementation status
 - verification result
 
-Inspect source strings, surfaced API or client errors and reachable browser states. Propose messages in plain language; replace them only when authorized that explains the problem and gives a useful recovery action when one exists. Do not expose provider names, stack traces, internal identifiers or implementation details.
+Inspect source strings, surfaced API or client errors and reachable browser states. Propose messages in plain language that explain the problem and give a useful recovery action when one exists. Replace messages only when authorized. Do not expose provider names, stack traces, internal identifiers or implementation details.
 
 For each changed state, verify the relevant automated checks and exercise the real user-facing state on the applicable platform when practical. Do not mark an unreachable state as verified. Search again after changes for raw or internal error text that can still reach users.
 

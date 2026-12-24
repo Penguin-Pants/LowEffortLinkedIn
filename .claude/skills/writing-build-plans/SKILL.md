@@ -33,6 +33,12 @@ Use these section groups in this order. If a section has no content, write "None
 2. **Setup:** environment commands and known tool gaps.
 3. **Verified evidence (do not re-verify):** the `path:line` facts, the current wrong behavior and the root cause.
 4. **Read budget:** the files and line ranges the executor may read. State "Do not explore beyond these."
+5. **Boundary contracts:** required when the plan changes data or calls that cross a layer (for example: UI to API, API to database, service to service). For a boundary the plan uses but does not change, cite its `path:line` only. For each changed boundary give:
+   - the operation or symbol;
+   - each input and output field with its type and whether it is optional;
+   - each error and what the caller does with it;
+   - the side that owns the data;
+   - the behavior on timeout or partial failure, when either can occur.
 
 **Work**
 
@@ -74,6 +80,7 @@ A plan is ready only when all of these are true:
 
 - No decision is open.
 - Every edited file is in the read budget, and every edit names a `path:line` or a symbol.
+- Every changed boundary has a contract with typed fields, errors and a data owner.
 - Every new string, code, message and commit message is given exactly.
 - Every expected check failure is declared with its report text.
 - Every deletion has a search command that proves it.
