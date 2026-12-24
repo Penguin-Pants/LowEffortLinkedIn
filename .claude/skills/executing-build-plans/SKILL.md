@@ -13,6 +13,12 @@ Resolve the requested scope from the user request and repository context; ask on
 
 Default to `next` when scope is not supplied.
 
+Before the first edit, find the resume point:
+
+1. Compare the current directory and branch with the expected ones. The user's request comes first, then the session's assigned branch, then the plan. If they differ, stop before any edit, show both and ask which one to use.
+2. Read the plan's item checkboxes. If the plan has none, read its phase status. If a status line conflicts with the checkboxes, use the checkboxes and report the conflict.
+3. State the next incomplete item, then start there. Do not redo a completed item. If a completed item looks wrong, report the evidence and do not change it silently. If the next item depends on it, stop and ask.
+
 Before the first phase, run the plan's setup or environment preflight. Record each tool gap before you edit.
 
 For each phase in scope:

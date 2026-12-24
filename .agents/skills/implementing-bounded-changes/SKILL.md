@@ -15,7 +15,16 @@ Inspect the relevant implementation before editing. Determine whether the reques
 
 If a material product decision remains, use `DECISION CHECKPOINT`. Otherwise proceed without creating a feature specification or build plan.
 
-Make the smallest complete change that satisfies the request. Reuse existing patterns and keep unrelated cleanup out of scope.
+Before you edit, list every place the change must reach: callers, tests, fixtures, configuration, exports and documentation. Check what the change could break, such as stored data or an external caller. The change is complete only when each place on the list still works.
+
+Make the smallest complete change that satisfies the request. Keep unrelated cleanup out of scope. Use the first option that fully works:
+
+1. Code, helpers and patterns the repository already has.
+2. The standard library or a platform feature.
+3. A dependency that is already installed.
+4. The minimum new code.
+
+Do not add options, wrappers or abstractions that the request does not need. Do not remove input validation, security, accessibility or error handling that prevents data loss to make the change smaller.
 
 After implementation:
 
